@@ -1,0 +1,58 @@
+html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Генератор випадкових чисел</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <h1>Генератор випадкових чисел</h1>
+    <button id="generate-button">Натиснути</button>
+    <div id="results"></div>
+    <p id="zeros-count">0 нулів</p>
+    <p id="ones-count">0 одиниць</p>
+    <input type="file" id="download-file" style="display: none;">
+
+    <script>
+        let results = [];
+
+        document.getElementById('generate-button').addEventListener('click', generate);
+
+        function generate() {
+            const randomValue = Math.floor(Math.random() * 2);
+            results.push(randomValue);
+
+            const onesCount = results.filter(value => value === 1).length;
+            const zerosCount = results.length - onesCount;
+
+            document.getElementById('results').textContent = `Випадки: ${results.join(', ')}`;
+            document.getElementById('zeros-count').textContent = `${zerosCount} нулів`;
+            document.getElementById('ones-count').textContent = `${onesCount} одиниць`;
+
+            const downloadButton = document.createElement('button');
+            downloadButton.textContent = 'Скачати звіт';
+            document.body.appendChild(downloadButton);
+
+            downloadButton.addEventListener('click', downloadFile);
+        }
+
+        function downloadFile() {
+            const data = `Нули: ${document.getElementById('zeros-count').textContent}\nОдиниці:
+${document.getElementById('ones-count').textContent}`;
+            const blob = new Blob([data], {type:'text/plain'});
+            const url = URL.createObjectURL(blob);
+
+            document.getElementById('download-file').style.display = 'block';
+            document.getElementById('download-file').value = url;
+
+            document.getElementById('download-file').click();
+        }
+    </script>
+</body>
+</html>
